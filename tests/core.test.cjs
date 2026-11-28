@@ -1,0 +1,6 @@
+// Run: node tests/core.test.cjs
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
+const html=fs.readFileSync(require("node:path").join(__dirname,"../index.html"),"utf8");
+const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const cut=js.indexOf("\n(function boot");assert(cut>0);const C=vm.runInNewContext(js.slice(0,cut)+"\nAndyYoungCore");
+assert.equal(C.validDate("2026-02-29"),false);assert.equal(C.validDate("2024-02-29"),true);assert.equal(C.plan("2024-02-28","2024-03-01").day,3);assert.equal(C.plan("2026-01-01","2026-03-31").day,90);const r=C.parseRecords({"2026-11-27":{sleep:0,steps:0}});assert.equal(C.week(r,"2026-11-28").sleep.avg,0);assert.equal(C.week({}, "2026-11-28").sleep.avg,null);assert.throws(()=>C.normalize({steps:0.5}));assert.throws(()=>C.normalize({sleep:25}));assert.throws(()=>C.parseRecords({"2026-11-31":{}}));assert.throws(()=>C.parseRecords({"2026-11-27":null}));assert.throws(()=>C.saveRecord(r,"2026-11-27",{},null));assert.equal(C.mergeRecords(r,C.parseRecords({"2026-11-27":{sleep:8}})).records["2026-11-27"].sleep,0);assert.throws(()=>C.parseBackup('{"schemaVersion":2,"records":{}}'));assert.equal(C.parseBackup(JSON.stringify({schemaVersion:1,records:r,planStart:"2026-11-27"})).planStart,"2026-11-27");assert.match(C.csv(r),/2026-11-27,0,0,/);console.log("AndyYoung regression checks passed");
