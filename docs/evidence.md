@@ -21,3 +21,12 @@
 - 新增 E10：美国皮肤病学会建议先使用防晒和保湿，针对一个主要问题逐步尝试产品；多数护肤产品需要至少数周，效果有限。[选择抗衰护肤品](https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/selecting-anti-aging-products) / [正确使用](https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/maximize-anti-aging-products) / [防晒操作](https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen)。
 - 核对睡眠与运动：[CDC按年龄分层建议](https://www.cdc.gov/sleep/about/)；[WHO运动](https://www.who.int/europe/news-room/fact-sheets/item/physical-activity)。两类建议服务于健康和机能，不是皱纹疗效试验。
 - 抗衰的代理指标（例如手表指标或自拍）不能独立证明寿命延长、逆转生物年龄或治疗效果。现阶段不使用统一抗衰分数。
+
+## v0.3.0 证据核查补充
+
+- E11｜[AAD 使用抗衰产品](https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/maximize-anti-aging-products)：保湿可能较快改善细纹外观，其他产品通常至少6周，部分需3个月。非处方新产品刺激明显则停；处方产品联系开具者。指南非特定产品随机试验，不保证90天改善。
+- E12｜[AAD 正确防晒](https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen)：广谱 SPF30+、耐水，户外前约15分钟，按暴露部位足量涂用，户外约每2小时及游泳、出汗后补涂。
+- E13｜[CDC 睡眠](https://www.cdc.gov/sleep/about/)：18–60岁一般至少7小时、61–64岁7–9小时、65岁以上7–8小时。持续睡眠问题需医疗评估，不通过手表诊断。
+- E14｜[WHO 运动](https://www.who.int/europe/news-room/fact-sheets/item/physical-activity)：成人健康目标每周150–300分钟中等强度有氧或75–150分钟高强度有氧或等效组合，加至少2天力量训练；老年人关注平衡。按自身能力调整。
+- E15｜[WHO 健康饮食](https://www.who.int/news-room/fact-sheets/detail/healthy-diet)：成人蔬果每日约400克以上，饮食多样、减少游离糖和过量钠。特殊人群个体化。
+- E01 的防晒 OR=0.76（95% CI 0.59–0.98）以及 E02 的维A酸不良事件 OR=3.140（95% CI 1.819–5.419，I²约73.3%）再次核对原论文；是相对优势比，不等于个体绝对风险。[防晒试验](https://pubmed.ncbi.nlm.nih.gov/23732711/) · [维A酸全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12615114/)。
