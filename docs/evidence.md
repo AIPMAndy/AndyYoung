@@ -3,7 +3,7 @@
 | 编号 | 主题 | 证据类型和结论 | 局限 | 来源 |
 |---|---|---|---|---|
 | E01 | 防晒 | 随机试验，903名参与者；每日防晒4.5年，相较随意使用，皮肤老化进展的相对优势比0.76 | 特定澳大利亚人群与测量部位；不能解释为脸年轻24% | [Hughes et al., 2013](https://pubmed.ncbi.nlm.nih.gov/23732711/) |
-| E02 | 维A酸 | 8项随机试验、1361人系统综述，光老化细纹和粗纹改善 | 有刺激风险；外用处方维A酸证据不能直接等同所有视黄醇产品 | [PubMed 41236273](https://pubmed.ncbi.nlm.nih.gov/41236273/) |
+| E02 | 维A酸 | 8项随机试验、1361人系统综述，光老化细纹和粗纹改善 | 治疗组不良事件的优势比3.14（95% CI 1.82–5.42）；不是绝对风险或每个人的风险；处方维A酸证据不能直接等同所有视黄醇产品 | [PubMed 41236273](https://pubmed.ncbi.nlm.nih.gov/41236273/) |
 | E03 | 基础护肤 | 专业协会建议：温和清洁、保湿、广谱SPF30+防晒 | 肤质和耐受不同；保湿改善外观不等于逆龄 | [AAD](https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-budget) |
 | E04 | 视黄醇 | 专业协会建议低强度、逐步使用，夜间涂抹并防晒 | 敏感、炎症皮肤和妊娠人群不宜直接套用；不保证效果 | [AAD](https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/retinoid-retinol) |
 | E05 | 睡眠 | CDC建议多数成年人每晚至少7小时 | 不能从睡眠时长推断皱纹成因，也不能以可穿戴数据诊断 | [CDC](https://www.cdc.gov/heart-disease/about/sleep-and-heart-health.html) |
@@ -13,3 +13,11 @@
 | E09 | 补剂 | NIH提醒很多补剂缺乏充分临床证据，可能有相互作用 | 特定缺乏症与健康成人抗衰不是同一问题 | [NIA](https://www.nia.nih.gov/health/vitamins-and-supplements/dietary-supplements-older-adults) |
 
 证据分为随机试验/系统综述、专业指南及待验证假设。持续维护时记录更新日期、原文链接、适用对象和不确定性；避免以营销宣传替代证据。参考链接需要网络，本工具不依赖网络运行。
+
+## 对抗式复核（2026-11-28）
+
+- E01：研究对象为903名55岁以下成年人，随访4.5年；95% CI 0.59–0.98。结论是相对皮肤光老化进展减少，而非面容年龄减少或全身逆龄。部分结局缺失；见原文摘要。
+- E02：2025年综述检索截止2024-01-16；8项随机试验、1361名受试者，随访16周至2年。疗效与不良事件必须同时披露。异质性较高，不以该优势比预测个体风险。见[全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC12615114/)。
+- 新增 E10：美国皮肤病学会建议先使用防晒和保湿，针对一个主要问题逐步尝试产品；多数护肤产品需要至少数周，效果有限。[选择抗衰护肤品](https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/selecting-anti-aging-products) / [正确使用](https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/maximize-anti-aging-products) / [防晒操作](https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen)。
+- 核对睡眠与运动：[CDC按年龄分层建议](https://www.cdc.gov/sleep/about/)；[WHO运动](https://www.who.int/europe/news-room/fact-sheets/item/physical-activity)。两类建议服务于健康和机能，不是皱纹疗效试验。
+- 抗衰的代理指标（例如手表指标或自拍）不能独立证明寿命延长、逆转生物年龄或治疗效果。现阶段不使用统一抗衰分数。
