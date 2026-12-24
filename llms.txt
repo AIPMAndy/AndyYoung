@@ -1,0 +1,17 @@
+# AndyYoung
+
+> [AndyYoung 习惯日志](https://aipmandy.github.io/AndyYoung/) 在当前浏览器保存记录，无需账号。这里的链接仅指向公开工具和说明。
+
+## [记录与备份指南](https://aipmandy.github.io/AndyYoung/guide.html)
+
+- [今天的记录怎么保存？](https://aipmandy.github.io/AndyYoung/guide.html#log) 在每日行动记录中选日期，勾选已完成的习惯，按需填写睡眠、步数和运动时长。
+- [换浏览器或换设备时怎样保留记录？](https://aipmandy.github.io/AndyYoung/guide.html#backup) 在旧设备导出已保存 JSON，再到新设备选择恢复 JSON 备份。
+- [怎样调整 90 天计划起点？](https://aipmandy.github.io/AndyYoung/guide.html#start) 在「你的90天计划」中选起始日期，点击「保存计划起点」。
+- [为什么两周对照还没有数值？](https://aipmandy.github.io/AndyYoung/guide.html#compare) 截至昨天的两个连续七天区间内，睡眠或步数每段各要有至少四天有效记录。
+
+## [English guide](https://aipmandy.github.io/AndyYoung/guide.html#en)
+
+- [How do I save a day?](https://aipmandy.github.io/AndyYoung/guide.html#log-en) Choose a date, check completed habits and enter any sleep, step or exercise measurements.
+- [How do I move my journal?](https://aipmandy.github.io/AndyYoung/guide.html#backup-en) Export saved entries as JSON and use Restore JSON on the new device.
+- [Can I change the start date?](https://aipmandy.github.io/AndyYoung/guide.html#start-en) Choose a date under “Your 90-day plan” and select “Save start date”.
+- [Why is the comparison blank?](https://aipmandy.github.io/AndyYoung/guide.html#compare-en) Each measurement needs four valid days in each of two consecutive weeks ending yesterday.
