@@ -2,6 +2,24 @@
 
 > [AndyYoung 习惯日志](https://aipmandy.github.io/AndyYoung/) 在当前浏览器保存记录，无需账号。这里的链接仅指向公开工具和说明。
 
+## For agents · 公开只读示例
+
+- [双语输入、输出与限制 · JSON](https://aipmandy.github.io/AndyYoung/task.json) · 公开静态文件，无需登录，无提交接口。
+- [前七天记了 4 天步数，后七天记了 3 天，能看两周对照吗？](https://aipmandy.github.io/AndyYoung/#week-check) 还不能。对照截至昨天的两个连续七天区间。步数在每段都要至少有 4 天有效记录，睡眠也按同一门槛单独计算。
+- 只核对记录天数。空白不当作零，不读取日志、照片或备份。
+- 异常处理 · 某一段少于 4 天，就不显示该项对照。只接受每段 0 到 7 的整数天数，缺失值不要补零。
+- 复核依据 · [记录与备份指南](https://aipmandy.github.io/AndyYoung/guide.html#compare) · [隐私与使用边界](https://aipmandy.github.io/AndyYoung/docs/safety.md)
+- [查看两周对照规则](https://aipmandy.github.io/AndyYoung/guide.html#compare)
+
+### English
+
+- [Read-only example](https://aipmandy.github.io/AndyYoung/#week-check) · No. The two seven-day periods end yesterday. Each needs at least four valid days of step entries. Sleep is checked separately using the same threshold.
+- Check counts only. A blank is not a zero. No journal, photo or backup is needed.
+- [Public JSON with error handling and sources](https://aipmandy.github.io/AndyYoung/task.json) · Static example. No account or submission needed.
+
+- [Read the comparison rule in English](https://aipmandy.github.io/AndyYoung/guide.html#compare-en)
+
+
 ## [记录与备份指南](https://aipmandy.github.io/AndyYoung/guide.html)
 
 - [今天的记录怎么保存？](https://aipmandy.github.io/AndyYoung/guide.html#log) 在每日行动记录中选日期，勾选已完成的习惯，按需填写睡眠、步数和运动时长。

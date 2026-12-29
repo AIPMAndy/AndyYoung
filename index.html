@@ -117,15 +117,103 @@ footer{padding:20px 0;color:var(--ink)}
 #tracker>.help{grid-row:9}
 #tracker #day{min-height:44px}
 @media(max-width:680px){#hills{height:clamp(108px,33vw,160px)}#tracker>.help{grid-row:auto;order:10}.journal{gap:6px}.sunrise .eyebrow{display:none}#tracker>label{font-size:14px}}
-</style></head><body><a class="skip" href="#tracker"><span data-en="Skip to journal">跳到记录</span></a>
+</style><style>
+/* Result actions keep the surrounding product's palette. */
+.kit-result,.kit-dialog,.kit-landing{box-sizing:border-box;min-width:0;font:400 15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:normal;text-align:start;overflow-wrap:anywhere}
+.kit-result{color:inherit;border-top:1px solid var(--line,#9ba5a6);padding:14px 0 4px;margin:14px 0 0;scroll-margin:88px 0;max-width:100%}
+.kit-landing{padding:9px 12px;border-inline-start:3px solid var(--kit-accent);margin:0 0 12px;background:var(--kit-soft);color:var(--kit-accent)}
+.kit-actions,.kit-header{display:flex;flex-wrap:wrap;align-items:center;gap:5px 16px}
+.kit-result .kit-actions{margin-top:6px}
+.kit-result :is(.kit-share,.kit-consult,.kit-pin),.kit-dialog :is(.kit-action,.kit-dismiss),.kit-dialog .kit-official{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;border:0;font-family:inherit;font-size:14px;font-weight:600;line-height:1.4;text-transform:none;letter-spacing:0;text-align:start;text-wrap:balance;white-space:normal;color:var(--kit-accent);padding:7px 0;border-radius:3px;box-shadow:none;background:transparent;text-decoration:underline;text-underline-offset:4px;touch-action:manipulation;cursor:pointer}
+.kit-result .kit-consult{font-weight:450;color:inherit}
+.kit-result .kit-pin{border:1px solid currentColor;padding:7px 12px}
+.kit-result .kit-pin:disabled{cursor:default;opacity:.65}
+.kit-result :focus-visible,.kit-dialog :focus-visible{outline:3px solid var(--kit-accent);outline-offset:3px}
+dialog.kit-dialog{--kit-accent:#164a58;position:fixed;inset:0;box-sizing:border-box;max-width:calc(100% - 24px);width:490px;max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px - env(safe-area-inset-bottom));margin:auto;padding:clamp(16px,3vw,24px);background:#fdfdfb;color:#192932;border:1px solid #a3b5b6;border-radius:16px;overflow:auto;overscroll-behavior:contain;color-scheme:light;box-shadow:0 20px 90px #09162255}
+dialog.kit-dialog[open]{display:block}
+dialog.kit-dialog::backdrop{background:#071318ab}
+.kit-dialog .kit-header{justify-content:space-between;flex-wrap:nowrap;gap:8px;position:sticky;top:-1px;background:#fdfdfb;z-index:1}
+.kit-dialog .kit-header h2{margin:0;flex:1;min-width:0;letter-spacing:-.02em;color:inherit;font-family:inherit;font-size:21px;font-weight:700;line-height:1.25}
+.kit-dialog .kit-dismiss{min-width:48px;flex:none;text-decoration:none}
+.kit-dialog :is(.kit-policy,.kit-privacy,.kit-error,.kit-note){margin:7px 0;color:#304655;font:inherit;font-size:14px;line-height:1.5}
+.kit-dialog .kit-note{font-weight:650;color:#124d42}
+.kit-dialog .kit-error{color:#972e1d}
+.kit-dialog .kit-label{display:block;font-size:14px;margin:10px 0 6px;font-weight:600;text-align:start;color:inherit}
+.kit-dialog :is(.kit-field,.kit-url,.kit-preview,.kit-id){box-sizing:border-box;display:block;margin:6px 0 10px;min-height:44px;height:auto;width:100%;min-width:0;max-width:100%;border:1px solid #78898c;border-radius:7px;background:white;color:#172930;font:400 16px/1.5 system-ui,sans-serif;letter-spacing:0;padding:9px 11px;text-align:start;resize:vertical;box-shadow:none}
+.kit-dialog :is(.kit-field,.kit-url)::placeholder{color:#59666d}
+.kit-dialog input[aria-invalid=true]{border-color:#972e1d}
+.kit-dialog .kit-id{flex:0 1 122px;min-width:106px;margin:0;font-weight:650}
+.kit-dialog .kit-action{padding:9px 12px;background:var(--kit-accent);color:white;border-radius:7px;text-decoration:none}
+.kit-dialog .kit-actions{margin:4px 0 6px;gap:8px}
+.kit-dialog .kit-actions .kit-action:not(:first-child){background:transparent;border:1px solid var(--kit-accent);color:var(--kit-accent)}
+.kit-dialog [hidden]{display:none!important}
+.kit-dialog textarea.kit-preview{min-height:124px;max-height:32dvh}
+@media print{.kit-result,.kit-dialog,.kit-landing{display:none!important}}
+
+:root{--kit-accent:#205642;--kit-soft:#e7f3ed}
+.kit-result.kit-journal{border-top:none;margin-top:12px;padding:0}
+.kit-week{border-radius:12px;background:#f3f5eb;padding:10px 12px;font-weight:600}
+.kit-days-label{margin-bottom:7px;font-size:14px}
+.kit-dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.kit-dates span{padding:6px 0 4px;background:white;border-radius:16px;text-align:center;font:500 12px/1.45 system-ui,sans-serif}
+.kit-dates .kit-logged{color:white;background:#245841}
+.kit-dates small{display:block;font-size:15px;color:inherit}
+</style>
+<link rel="alternate" type="application/json" title="Public task example · 只读示例" href="./task.json">
+<style>
+:root{--sample-bg:#fffef9;--sample-ink:#203c32;--sample-link:#205642;--sample-border:#cbd9d3;--sample-radius:18px;}
+.read-sample,.read-sample *{box-sizing:border-box}
+.read-sample{margin:26px 0 34px;text-align:start;padding:clamp(17px,3vw,30px);background:var(--sample-bg);color:var(--sample-ink);border:1px solid var(--sample-border);border-radius:var(--sample-radius);scroll-margin-top:96px;min-width:0;overflow-wrap:anywhere}
+.read-sample .sample-header{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.read-sample .sample-label,.read-sample .sample-label span{font:650 13px/1.5 system-ui,sans-serif;letter-spacing:.025em;color:var(--sample-link);margin:0}
+.read-sample h2{font-size:clamp(21px,2.2vw,30px);letter-spacing:-.025em;line-height:1.35;color:inherit;margin:8px 0 10px;text-wrap:balance;font-weight:650}
+.read-sample p,.read-sample p span{margin:0;font:inherit;line-height:1.64;letter-spacing:normal;text-wrap:pretty;color:inherit}
+.read-sample p{font-size:16px;max-width:70ch}
+.read-sample .sample-data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 12px;gap:0;border:0;border-block:1px solid var(--sample-border);background:transparent;border-radius:0;padding:13px 0}
+.read-sample .sample-data div{padding:0 12px;border:0;border-left:1px solid var(--sample-border);text-align:start;min-width:0;background:none}
+.read-sample .sample-data div:first-child{border:0;padding-left:0}
+.read-sample .sample-data dt{font:500 13px/1.55 system-ui,sans-serif;color:var(--sample-ink)}
+.read-sample .sample-data dd{margin:4px 0 0;font:650 clamp(16px,2vw,22px)/1.26 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--sample-link);letter-spacing:-.02em}
+.read-sample .sample-links{display:flex;align-items:center;gap:0 20px;flex-wrap:wrap}
+.read-sample a,.sample-jump,.sample-js a{display:inline-flex;align-items:center;max-width:100%;min-height:44px;font-family:inherit;font-weight:550;font-size:14px;line-height:1.45;letter-spacing:0;text-decoration:underline;text-underline-offset:.23em;color:var(--sample-link);touch-action:manipulation}
+.sample-jump{display:inline;text-underline-offset:.18em;font-size:.94em;color:inherit}
+.read-sample a:focus-visible,.sample-jump:focus-visible,.sample-js a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.read-sample details{border-top:1px solid var(--sample-border);margin:6px 0 0;padding:0}
+.read-sample summary{color:inherit;cursor:pointer;font-size:15px;font-weight:550;padding:12px 0;line-height:1.5;min-height:44px}
+.read-sample details p{font-size:15px;margin-bottom:8px}
+.read-sample .sample-label{margin-bottom:5px}
+.read-sample .sample-limit{font-size:14px;margin-block:5px 0}
+.sample-js{margin-block:12px;padding:10px 15px;max-width:100%;background:var(--sample-bg);color:var(--sample-ink);border-left:3px solid var(--sample-link);line-height:1.45;font-size:15px}
+@media(max-width:520px){
+ .read-sample .sample-data div{padding-inline:8px}
+ .read-sample .sample-data div:last-child{padding-right:0}
+ .read-sample .sample-data dd{font-size:15px}
+ .read-sample .sample-links{gap:0 14px}
+ .read-sample h2{font-size:21px}
+ .read-sample{scroll-margin-top:72px}
+}
+@media(pointer:coarse){.sample-jump{display:inline-flex;min-height:44px}}
+@media(max-width:600px){
+ .sample-jump{display:flex;width:fit-content;min-height:44px;font-size:15px}
+ .read-sample .sample-links a{min-height:44px}
+}
+.read-sample summary:focus-visible{outline-offset:1px}
+.read-sample details[open] summary{margin-bottom:9px}
+.read-sample .sample-links{row-gap:4px}
+.read-sample .sample-links a:focus-visible{outline-offset:1px}
+.read-sample{grid-column:1/-1}.read-sample .sample-data dd{font-family:Georgia,system-ui,serif}
+</style>
+</head><body><a class="skip" href="#tracker"><span data-en="Skip to journal">跳到记录</span></a>
 <header><a class="brandmark" href="#main"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="#ee794e"/><path stroke="#f8f5ed" stroke-width="2.5" d="M1 21H35 M1 26H35"/></svg>AndyYoung</a>
 <nav><a href="#tracker"><span data-en="Log">每日记录</span></a><a href="#plan"><span data-en="Plan">我的计划</span></a><a href="#guide"><span data-en="Guide">90 天手册</span></a><a href="#evidence"><span data-en="Sources">证据</span></a></nav><button id="language" type="button" aria-label="EN · Switch to English" lang="en">EN</button></header>
 <main id="main" tabindex="-1">
+<noscript><div class="sample-js">互动功能需要 JavaScript。<a href="#week-check">直接看公开示例</a> · <a lang="en" href="./task.json">Read the example in English (JSON)</a></div></noscript>
+
 <div class="journal">
 <section class="sunrise">
 <div class="eyebrow">ANDYYOUNG　/　90 DAYS</div>
 <h1><span data-en="How was your day?">今天，做了哪些事？</span></h1>
-<p><span data-en="Track six daily habits. Missing numbers stay out of the averages.">记下六项习惯，没填的数字不计入平均值。</span></p>
+<p><span data-en="A 90-day journal on this device. Blank fields stay out of averages.">90 天习惯日志，记录只留在本机。未填的数字不计入均值。</span> <a class="sample-jump" href="#week-check"><span data-en="Comparison rules">两周对照规则</span></a></p>
 <svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 460 225" aria-hidden="true" id="hills">
 <defs><linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#fc7946"/><stop offset="1" stop-color="#f9bd79"/></linearGradient>
 <linearGradient id="back" x2="0" y2="1"><stop stop-color="#b1bf9a"/><stop offset="1" stop-color="#e0d9b7"/></linearGradient></defs>
@@ -137,14 +225,28 @@ footer{padding:20px 0;color:var(--ink)}
 <path d="M0 178C74 141 163 186 236 199Q384 224 460 168V225H0Z" fill="#23483b"/>
 <path d="M78 78q10 -5 19 3q6 -12 17 -10M110 96q6 -3 13 2q5 -8 12 -7" fill="none" stroke="#426150" stroke-width="2" stroke-linecap="round"/>
 </svg>
-<div class="todayLine"><a id="elapsed" href="#plan"></a><a href="#today"><span data-en="Today’s guide">看今日手册</span> ↓</a></div></section><section id="tracker" tabindex="-1" class="panel"><h2><span data-en="Daily check-in">每日行动记录</span></h2><p class="muted help"><span data-en="Saved only in this browser. Checkmarks track habits, not health. Edit in one tab and keep backups private.">日志仅保存在当前浏览器，不上传。行为完成率不是健康分数。建议只在一个标签页编辑；备份文件请私下保管。</span></p><label><input aria-label="记录日期" data-label="Entry date" id="day" type="date"></label><div id="checks"></div><details class="extra"><summary><span data-en="Add sleep, activity and notes">补充睡眠、运动和感受</span></summary><div class="grid" style="margin-top:16px"><label><span id="sleep-label" data-en="Sleep (hours)">睡眠（小时）</span><input aria-labelledby="sleep-label" id="sleep" type="number" min="0" max="24" step="0.1" placeholder="未记录" data-ph="Optional"><small class="field-error" id="sleep-error"></small></label><label><span id="steps-label" data-en="Steps">步数</span><input aria-labelledby="steps-label" id="steps" type="number" min="0" max="100000" step="1" placeholder="未记录" data-ph="Optional"><small class="field-error" id="steps-error"></small></label><label><span id="exercise-label" data-en="Moderate activity equivalent (min)">中等强度等效运动（分钟）</span><input aria-labelledby="exercise-label" id="exercise" type="number" min="0" max="1440" step="1" placeholder="未记录" data-ph="Optional"><small class="field-error" id="exercise-error"></small></label></div><div class="grid" style="margin-top:16px"><label><span data-en="Strength training?">今天是否力量训练？</span><select id="strength"><option value="" data-en="Unrecorded">未记录</option><option value="yes" data-en="Yes">是</option><option value="no" data-en="No">否</option></select></label><label><span data-en="Skin comfort (optional)">今日皮肤感受（可选）</span><select id="skin"><option value="" data-en="Unrecorded">未记录</option><option value="comfortable" data-en="Comfortable">舒适</option><option value="dry" data-en="Dry or tight">干燥、紧绷</option><option value="irritated" data-en="Irritated">明显刺激</option></select></label><label><span data-en="Observation in the same conditions?">是否完成同条件观察？</span><select id="photo"><option value="" data-en="Unrecorded">未记录</option><option value="yes" data-en="Yes, photos kept privately">已观察，照片自行保存</option><option value="no" data-en="No">未观察</option></select></label></div><p class="note"><span data-en="Pause new nonprescription actives for marked irritation. Seek care if symptoms persist or worsen. The journal cannot identify the cause.">如出现明显皮肤刺激，暂停新加的非处方活性成分，症状持续或加重时就医。这里不自动判断病因。</span></p></details><div class="bar" role="progressbar" id="progress" aria-label="当天习惯完成比例" data-label="Habits checked for this day" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div><p id="habitCount" class="note"></p><p id="status" role="status" class="muted"><span data-en="Not yet saved">尚未保存</span></p><div class="actions"><button id="save"><span data-en="Save entry">保存该日记录</span></button></div><details><summary><span data-en="Export, backup and recovery">导出、备份与恢复</span></summary><div class="actions"><button class="secondary" id="csv"><span data-en="Export CSV">导出已保存 CSV</span></button><button class="secondary" id="json"><span data-en="Export JSON">导出已保存 JSON</span></button><button class="secondary" id="restore"><span data-en="Restore JSON">恢复 JSON 备份</span></button><input type="file" id="backup" accept=".json,application/json" hidden></div><details class="no-print"><summary><span data-en="Drafts and recovery">数据救援与草稿管理</span></summary><p class="note"><span data-en="Normally you only need to save and export. If browser storage fails or entries conflict, export a draft or raw data. Unverified raw data will be retained.">正常情况下只需保存与导出；出现冲突或浏览器存储异常时，可另存草稿或原始数据。未验证的原始数据不会被覆盖。</span></p><div class="actions"><button class="secondary" id="reloadRecord"><span data-en="Reload entry">重新载入记录</span></button><button class="secondary" id="draftExport"><span data-en="Export draft">导出当前草稿</span></button><button class="secondary" id="rawExport"><span data-en="Export raw data">导出原始救援数据</span></button></div></details></details></section></div><section class="panel" id="today" tabindex="-1" aria-labelledby="today-title"><div class="eyebrow"><span data-en="TODAY">TODAY · 从今天开始</span></div><h2 id="today-title"><span data-en="Three things for today">今天只做这三件事</span></h2><p class="muted"><span data-en="A starting point for healthy adults. This is general information, not an individual prescription.">健康成年人入门路线；先保护，再改善。以下不是个体化处方。</span></p><div class="grid"><div class="tile"><small><span data-en="Morning · About 3 minutes">起床后 · 约3分钟</span></small><h3><span data-en="Protect your skin">保护皮肤</span></h3><p><span data-en="Cleanse gently and moisturize. Apply enough broad-spectrum SPF 30+ about 15 minutes before going out, including ears and neck. Reapply outdoors and use a hat or shade.">温和清洁、保湿，出门前约15分钟涂足量广谱 SPF30+ 防晒，别漏掉耳、颈。户外补涂并使用帽子或遮阴。</span></p><a href="https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen"><span data-en="How to apply sunscreen ↗">如何正确防晒 ↗</span></a></div><div class="tile"><small><span data-en="Daytime · Start with 10 minutes">白天 · 从10分钟起</span></small><h3><span data-en="Get moving">起来走动</span></h3><p><span data-en="Pick something sustainable, such as a walk after eating. Break up long periods of sitting. Build up gradually and pause if uncomfortable.">选择能坚持的活动，例如饭后走一走。久坐期间适时起身。循序渐进，不适则暂停。</span></p><a href="https://www.who.int/europe/news-room/fact-sheets/item/physical-activity"><span data-en="Activity evidence ↗">运动证据 ↗</span></a></div><div class="tile"><small><span data-en="Bedtime · About 3 minutes">睡前 · 约3分钟</span></small><h3><span data-en="Moisturize and make time for sleep">保湿、留足睡眠</span></h3><p><span data-en="Moisturize after gentle cleansing. Keep a regular bedtime. Most adults aim for 7–9 hours. On busy days, start by going to bed 15–30 minutes earlier.">温和洁面后保湿；安排固定的休息时间。多数成年人争取7–9小时，忙碌时先比昨天提前15–30分钟休息。</span></p><a href="https://www.cdc.gov/sleep/about/"><span data-en="Sleep guidance ↗">睡眠建议 ↗</span></a></div></div><p class="muted" style="margin-top:14px"><span data-en="On busy days, prioritize sun protection, moisturizer and sleep. Avoid forcing an exercise session just to check a box.">极忙的一天：优先防晒、保湿与睡眠，不为了打卡强行训练。</span></p><a class="btn" href="#tracker"><span data-en="Log your day">完成后记录行动</span></a></section><section class="panel" id="plan" tabindex="-1"><div class="plan-head"><h2><span data-en="Your 90-day plan">你的90天计划</span></h2><small><span data-en="Stored locally · Adjustable">本地保存 · 可随时调整</span></small></div><div class="quiet"><h3 id="planDay"><span data-en="Plan not started">还没有开始90天计划</span></h3><progress id="planProgress" class="plan-progress" max="90" value="0" aria-label="90天计划已过日历天" data-label="Days elapsed in the plan"></progress><p id="planHint"><span data-en="Choose a start date.">请选择起始日期。</span></p><p class="note"><span data-en="The calendar tracks elapsed time only. It does not measure age, consistency or treatment results.">这是日历进度，不是年轻程度、坚持率或治疗效果。</span></p></div><div class="grid"><label><span data-en="Start date">开始日期</span><input id="startDate" type="date"></label><div class="actions"><button id="setStart"><span data-en="Save start date">保存计划起点</span></button></div></div><p id="planStatus" role="status" class="note"><span data-en="Changing the date keeps past records.">调整日期不会删除历史记录。</span></p><h3><span data-en="Four optional checkpoints">四次观察节点</span></h3><ul class="small-list" id="checkpoints"></ul><p class="note"><span data-en="On days 1, 28, 56 and 90 you can take neutral and smiling photos in the same light, at the same distance and angle. Keep them privately and tick the observation box without uploading anything.">第1、28、56、90天可自愿使用同光线、距离、角度拍摄自然表情与微笑照片，照片自行保存。观察后在当日日志标记，无需上传。</span></p></section><section class="panel"><h2><span data-en="Last seven days">最近7天 · 自我观察</span></h2><div class="plan-grid"><div class="tile"><small><span data-en="Average sleep">平均睡眠</span></small><div class="num" id="avgSleep">—</div></div><div class="tile"><small><span data-en="Average steps">平均步数</span></small><div class="num" id="avgSteps">—</div></div><div class="tile"><small><span data-en="Total exercise">运动累计</span></small><div class="num" id="sumExercise">—</div></div><div class="tile"><small><span data-en="Strength days">力量训练日</span></small><div class="num" id="strengthDays">—</div></div></div><p class="note"><span data-en="Restore only adds missing dates. Export before changing devices.">恢复备份只添加尚未记录的日期，不覆盖现有日期。建议换设备前先导出。</span></p><p id="coverage" class="muted" style="margin-top:10px"><span data-en="No entries. Missing values are excluded.">尚无记录。缺失值不按0计算。</span></p><div class="quiet" id="review"><h3><span data-en="Two-week comparison">前后两周对照</span></h3><p><span data-en="Mean sleep">睡眠均值：</span><span id="sleepCompare">—</span></p><p><span data-en="Mean steps">步数均值：</span><span id="stepCompare">—</span></p><p class="note"><span data-en="Compares two consecutive seven-day periods ending yesterday. Each requires four valid days. This does not establish causation.">对比昨天为止的两个连续7日区间，各至少4天有效记录才显示；不代表干预的因果效果。</span></p></div><div class="scroll-table" tabindex="0" aria-label="最近7天记录表" data-label="Last seven days"><table><thead><tr><th><span data-en="Date">日期</span></th><th><span data-en="Sleep">睡眠</span></th><th><span data-en="Steps">步数</span></th><th><span data-en="Exercise">运动</span></th><th><span data-en="Strength">力量</span></th><th><span data-en="Habits">习惯</span></th></tr></thead><tbody id="history"></tbody></table></div></section><section class="panel" id="concerns"><h2><span data-en="What would you like to explore?">你想改善什么？</span></h2><details open><summary><span data-en="Lines when I smile">笑起来眼角有纹</span></summary><p><span data-en="Lines visible only with expression may be dynamic. Keep smiling naturally. Sunscreen and moisturizer help reduce preventable damage. Ask a dermatologist about temporary options if needed. Never self-inject.">如果只在表情时明显，可能主要是动态纹。正常微笑不必改变。防晒保湿用于减少可预防损伤；若仍困扰，正规皮肤科可评估暂时性改善的医疗选项。不要自行注射。</span></p></details><details><summary><span data-en="Fine lines at rest, roughness or uneven color">不笑也有细纹、粗糙或肤色不均</span></summary><p><span data-en="Give basic care a few weeks. For persistent concerns, ask a dermatologist about retinoids. Avoid combining multiple active ingredients. Evidence for prescription tretinoin differs from over-the-counter retinol.">先坚持基础护肤数周。如果仍有问题，咨询皮肤科判断是否适合维A类等治疗。不要同时上多种活性成分；处方维A酸与普通视黄醇证据不能混用。</span></p></details><details><summary><span data-en="Dryness, tightness or stinging after washing">皮肤干、洗脸后紧绷或刺痛</span></summary><p><span data-en="Reduce irritants and try a suitable fragrance-free moisturizer. Avoid adding irritating products. Seek medical advice if symptoms persist, worsen or include a marked rash.">先减少刺激，选择无香精、适合肤质的保湿产品；暂不增加刺激性成分。症状持续、加重或伴明显皮疹时就医。</span></p></details><details><summary><span data-en="Fatigue or lower stamina">疲惫、状态差或体能下降</span></summary><p><span data-en="Start with sufficient sleep, gradual activity and food. Persistent fatigue, unexplained weight loss or rapid changes need medical evaluation.">首先保证足够睡眠、渐进运动和饮食。持续疲惫、无意体重下降或快速异常变化，不要归咎于年龄，应就医排查。</span></p></details><p class="muted"><span data-en="These topics help you navigate. No diagnosis is made from selfies, symptoms or selections.">分流帮助阅读，不根据自拍、症状或选项诊断疾病。</span></p></section><section class="panel" id="guide" tabindex="-1"><h2><span data-en="90-day handbook">90天执行手册</span></h2><div class="timeline"><div class="stage"><small><span data-en="Days 01–14">第 01–14 天</span></small><h3><span data-en="Foundations">基础修护</span></h3><p><span data-en="In the morning, cleanse gently, moisturize and apply broad-spectrum SPF 30+. In the evening, cleanse gently and moisturize. Reapply outdoors as labeled, typically every two hours and after swimming or sweating. Aim for 7–9 hours of sleep and build up walking gradually.">晨间：温和清洁、保湿、广谱 SPF30+ 防晒。晚间：温和洁面、保湿。户外按说明及时补涂，通常每两小时及出汗游泳后。每天争取7–9小时睡眠，逐步增加步行。</span></p></div><div class="stage"><small><span data-en="Days 15–42">第 15–42 天</span></small><h3><span data-en="Build gradually">渐进增加</span></h3><p><span data-en="Only if you tolerate basic care well, ask a dermatologist about low-strength retinol. If suitable, start with one or two evenings per week, avoiding eyelids and damaged skin. Stop if noticeably irritated. Increase aerobic and strength work gradually.">仅当基础护肤耐受良好，可咨询皮肤科是否适合低强度视黄醇；若适合，从每周1–2晚开始，避开眼睑和破损皮肤，明显刺激即停。逐步增加有氧活动和力量训练。</span></p></div><div class="stage"><small><span data-en="Days 43–90">第 43–90 天</span></small><h3><span data-en="Consolidate and review">巩固与验证</span></h3><p><span data-en="Adjust to your ability. The reference is 150–300 minutes of moderate or equivalent weekly activity and at least two strength days. Vary your diet with about 400 g or more of fruit and vegetables daily. Avoid smoking and limit alcohol. Take private, consistent photos every four weeks if you choose.">每周150–300分钟中等强度有氧或等效运动、至少2日力量训练（按能力调整）；多样饮食、蔬果约400克/日以上、不吸烟、少饮酒。每四周自行同条件拍照，不上传。</span></p></div></div><p class="warning"><span data-en="Avoid retinoids during pregnancy or when trying to conceive. Consult your clinician when breastfeeding or dealing with inflammation or other health conditions. Seek care for persistent or worsening irritation. Stop exercising and seek emergency help for chest pain, fainting or severe breathlessness.">妊娠及备孕期间避免维A类，哺乳期先咨询医生；皮肤炎症、特殊健康状况也需个体评估。皮肤刺激持续或加重时就医；运动出现胸痛、晕厥或严重呼吸困难时立即停止并寻求紧急医疗帮助。</span></p><div class="actions"><button class="secondary" onclick="window.print()"><span data-en="Print or save PDF">打印 / 保存为 PDF</span></button><a href="https://github.com/AIPMAndy/AndyYoung/blob/main/docs/protocol.md"><span data-en="Read the full handbook (Chinese)">阅读完整手册</span></a></div></section><section class="panel" id="shopping"><h2><span data-en="A short shopping list">最小购物清单</span></h2><p><span data-en="Keep products that work for you. The basics are sun protection and moisturizer.">已有合适产品就继续用，不为抗衰多买。先保持两项基础：防晒与保湿。</span></p><div class="grid"><div class="tile"><h3><span data-en="Broad-spectrum sunscreen">广谱防晒</span></h3><p><span data-en="SPF 30+, preferably water resistant outdoors. Apply about 15 minutes before going out. Reapply per label every two hours outdoors and after sweating or swimming. Use a hat, shade and sunglasses.">SPF30+，户外优先耐水。出门前约15分钟使用，户外每两小时及游泳、出汗后按标签补涂；帽子、遮阴和太阳镜一起用。</span></p></div><div class="tile"><h3><span data-en="Basic moisturizer">基础保湿</span></h3><p><span data-en="Pick a fragrance-free lotion or cream your skin tolerates. Use it after cleansing. Expensive ingredients are optional.">按肤质选择无香精、耐受的保湿乳或霜。清洁后使用；不必追求昂贵成分。</span></p></div><div class="tile"><h3><span data-en="Gentle cleanser">温和洁面</span></h3><p><span data-en="Cleanse as needed without scrubbing or exfoliating. Remove sunscreen and dirt at night. Avoid layering several active ingredients.">仅按需使用，避免搓洗、磨砂。晚上清除防晒与污垢。暂不叠加多种活性成分。</span></p></div></div><details><summary><span data-en="When to consider retinol">什么时候才考虑视黄醇？</span></summary><p><span data-en="Try basic care for several weeks first. Ask a dermatologist if concerns remain. Many products take at least six weeks, sometimes three months. Moisturizer can soften dry lines faster without reversing aging. Avoid retinoids during pregnancy or when trying to conceive. Consult a clinician if breastfeeding, on medication or managing a skin condition. Stop irritating nonprescription products and discuss prescriptions with the prescriber.">先用基础护肤数周，仍困扰时可询问皮肤科。多数抗衰护肤品需要至少6周，有时达3个月；保湿较快改善干燥细纹，不等于结构逆龄。妊娠及备孕期间避免维A类；哺乳期、皮肤病或药物治疗者先咨询医生。非处方产品明显刺激时停用；处方产品联系开具者。</span></p><a href="https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/maximize-anti-aging-products"><span data-en="Read the AAD guide">查看 AAD 指南</span></a></details></section><section class="panel" id="weekly"><h2><span data-en="Your week in movement, food and sleep">一周怎么练、怎么吃、怎么睡</span></h2><div class="timeline"><div class="stage"><h3><span data-en="Activity and strength">活动与力量</span></h3><p><span data-en="Begin with 10 manageable minutes daily. For healthy adults, the longer-term reference is 150–300 minutes of moderate or equivalent activity per week plus strength work on at least two days. Beginners can use chair stands, wall push-ups and resistance band rows without training to exhaustion. Consider balance over 65. Seek individual guidance for chronic conditions, limited mobility, pregnancy or postpartum recovery.">从每天10分钟能坚持的活动起步，按耐受逐步增加。健康成人长期参考每周150–300分钟中等强度有氧或等效活动、至少2天力量训练。初学者可用坐站、推墙、弹力带划船等动作，不必练到力竭。65岁以上关注平衡；慢病、活动受限、孕产期按专业建议调整。</span></p></div><div class="stage"><h3><span data-en="Food">饮食</span></h3><p><span data-en="Include suitable protein such as eggs, beans, fish or lean meat with vegetables and whole grains. For adults, about 400 g or more of fruit and vegetables daily. Limit sugary drinks, excess alcohol and salty processed foods. Avoid smoking and extreme diets. Follow medical advice for dietary needs or illness.">餐餐搭配蛋、豆、鱼、瘦肉等适合自己的蛋白来源与蔬菜、全谷物；成人每天约400克以上蔬果。减少含糖饮料、过量饮酒、高盐加工食品；不吸烟。特殊饮食或疾病按医生建议调整，不用极端节食。</span></p></div><div class="stage"><h3><span data-en="Sleep">睡眠</span></h3><p><span data-en="Keep a regular wake time and limit caffeine and stimulation near bedtime. Ages 18–60 typically need at least 7 hours, ages 61–64 about 7–9 and ages 65+ about 7–8. Seek care for persistent insomnia, choking during sleep or daytime sleepiness. Watch data only indicate trends.">固定起床时间，睡前减少咖啡因和刺激。18–60岁通常至少7小时，61–64岁7–9小时，65岁以上7–8小时。持续失眠、打鼾伴窒息或白天嗜睡请就医。手表只作趋势观察。</span></p></div></div></section><section id="evidence" tabindex="-1" class="panel"><h2><span data-en="Sources and evidence">证据优先，不为营销买单</span></h2><div class="timeline"><div class="stage"><h3><span data-en="Sunscreen and photoaging">防晒｜减少光老化</span></h3><p><span data-en="A randomized study of 903 adults supports daily sunscreen to slow skin aging.">903名成人随机研究支持每日防晒减缓皮肤老化进展。</span><a href="https://pubmed.ncbi.nlm.nih.gov/23732711/"><span data-en="Original study">原始研究</span></a></p></div><div class="stage"><h3><span data-en="Tretinoin and fine lines">维A酸｜改善光老化细纹</span></h3><p><span data-en="A review of eight randomized trials supports prescription topical tretinoin for wrinkles. The adverse-event odds ratio was 3.14 (95% CI 1.82–5.42). These results do not generalize to every skincare product.">8项随机试验系统综述支持外用处方维A酸改善皱纹，同时不良事件发生优势比为3.14（95% CI 1.82–5.42），不能把处方维A酸的结果等同所有护肤品。</span><a href="https://pubmed.ncbi.nlm.nih.gov/41236273/"><span data-en="Systematic review">系统综述</span></a></p></div><div class="stage"><h3><span data-en="Sleep and physical activity">睡眠与运动｜维护长期健康</span></h3><p><a href="https://www.cdc.gov/heart-disease/about/sleep-and-heart-health.html"><span data-en="CDC on sleep">CDC睡眠建议</span></a> · <a href="https://www.who.int/europe/news-room/fact-sheets/item/everyday-actions-for-better-health-who-recommendations"><span data-en="WHO on activity">WHO运动指南</span></a> · <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet"><span data-en="WHO on diet">WHO饮食指南</span></a></p></div></div><p><a href="https://github.com/AIPMAndy/AndyYoung/blob/main/docs/evidence.md"><span data-en="Evidence log (Chinese)">完整证据台账</span></a> · <a href="https://github.com/AIPMAndy/AndyYoung/blob/main/docs/safety.md"><span data-en="Safety and privacy (Chinese)">安全与隐私</span></a></p></section><section class="panel"><h2><span data-en="Safety limits">安全边界</span></h2><p><span data-en="No diagnosis, treatment or promise to reverse aging. Do not infer biological age from photos, self-inject or self-prescribe. Avoid unproven longevity plans. Records are unencrypted. Keep exports private. If saving fails, try serving the page over local HTTP.">本项目不是诊断、治疗或逆龄承诺。不要用照片推算生物年龄，不要自行注射或使用处方药，不建议购买未经证实的长寿方案。日志不加密，导出文件应私下保管。若无法保存，请使用本地 HTTP 服务。</span></p></section></main><footer><span data-en="AndyYoung v0.3.0 · Evidence reviewed 2026-11-28 · General contact only. No medical consultations.">AndyYoung v0.3.0 · 证据更新 2026-11-28 · 微信仅供普通联系，不提供医疗咨询。</span>
+<div class="todayLine"><a id="elapsed" href="#plan"></a><a href="#today"><span data-en="Today’s guide">看今日手册</span> ↓</a></div></section><section id="tracker" tabindex="-1" class="panel"><h2><span data-en="Daily check-in">每日行动记录</span></h2><p class="muted help"><span data-en="Saved only in this browser. Checkmarks track habits, not health. Edit in one tab and keep backups private.">日志仅保存在当前浏览器，不上传。行为完成率不是健康分数。建议只在一个标签页编辑；备份文件请私下保管。</span></p><label><input aria-label="记录日期" data-label="Entry date" id="day" type="date"></label><div id="checks"></div><details class="extra"><summary><span data-en="Add sleep, activity and notes">补充睡眠、运动和感受</span></summary><div class="grid" style="margin-top:16px"><label><span id="sleep-label" data-en="Sleep (hours)">睡眠（小时）</span><input aria-labelledby="sleep-label" id="sleep" type="number" min="0" max="24" step="0.1" placeholder="未记录" data-ph="Optional"><small class="field-error" id="sleep-error"></small></label><label><span id="steps-label" data-en="Steps">步数</span><input aria-labelledby="steps-label" id="steps" type="number" min="0" max="100000" step="1" placeholder="未记录" data-ph="Optional"><small class="field-error" id="steps-error"></small></label><label><span id="exercise-label" data-en="Moderate activity equivalent (min)">中等强度等效运动（分钟）</span><input aria-labelledby="exercise-label" id="exercise" type="number" min="0" max="1440" step="1" placeholder="未记录" data-ph="Optional"><small class="field-error" id="exercise-error"></small></label></div><div class="grid" style="margin-top:16px"><label><span data-en="Strength training?">今天是否力量训练？</span><select id="strength"><option value="" data-en="Unrecorded">未记录</option><option value="yes" data-en="Yes">是</option><option value="no" data-en="No">否</option></select></label><label><span data-en="Skin comfort (optional)">今日皮肤感受（可选）</span><select id="skin"><option value="" data-en="Unrecorded">未记录</option><option value="comfortable" data-en="Comfortable">舒适</option><option value="dry" data-en="Dry or tight">干燥、紧绷</option><option value="irritated" data-en="Irritated">明显刺激</option></select></label><label><span data-en="Observation in the same conditions?">是否完成同条件观察？</span><select id="photo"><option value="" data-en="Unrecorded">未记录</option><option value="yes" data-en="Yes, photos kept privately">已观察，照片自行保存</option><option value="no" data-en="No">未观察</option></select></label></div><p class="note"><span data-en="Pause new nonprescription actives for marked irritation. Seek care if symptoms persist or worsen. The journal cannot identify the cause.">如出现明显皮肤刺激，暂停新加的非处方活性成分，症状持续或加重时就医。这里不自动判断病因。</span></p></details><div class="bar" role="progressbar" id="progress" aria-label="当天习惯完成比例" data-label="Habits checked for this day" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div><p id="habitCount" class="note"></p><p id="status" role="status" class="muted"><span data-en="Not yet saved">尚未保存</span></p><div class="actions"><button id="save"><span data-en="Save entry">保存该日记录</span></button></div><details><summary><span data-en="Export, backup and recovery">导出、备份与恢复</span></summary><div class="actions"><button class="secondary" id="csv"><span data-en="Export CSV">导出已保存 CSV</span></button><button class="secondary" id="json"><span data-en="Export JSON">导出已保存 JSON</span></button><button class="secondary" id="restore"><span data-en="Restore JSON">恢复 JSON 备份</span></button><input type="file" id="backup" accept=".json,application/json" hidden></div><details class="no-print"><summary><span data-en="Drafts and recovery">数据救援与草稿管理</span></summary><p class="note"><span data-en="Normally you only need to save and export. If browser storage fails or entries conflict, export a draft or raw data. Unverified raw data will be retained.">正常情况下只需保存与导出；出现冲突或浏览器存储异常时，可另存草稿或原始数据。未验证的原始数据不会被覆盖。</span></p><div class="actions"><button class="secondary" id="reloadRecord"><span data-en="Reload entry">重新载入记录</span></button><button class="secondary" id="draftExport"><span data-en="Export draft">导出当前草稿</span></button><button class="secondary" id="rawExport"><span data-en="Export raw data">导出原始救援数据</span></button></div></details></details></section></div><section class="panel" id="today" tabindex="-1" aria-labelledby="today-title"><div class="eyebrow"><span data-en="TODAY">TODAY · 从今天开始</span></div><h2 id="today-title"><span data-en="Three things for today">今天只做这三件事</span></h2><p class="muted"><span data-en="A starting point for healthy adults. This is general information, not an individual prescription.">健康成年人入门路线；先保护，再改善。以下不是个体化处方。</span></p><div class="grid"><div class="tile"><small><span data-en="Morning · About 3 minutes">起床后 · 约3分钟</span></small><h3><span data-en="Protect your skin">保护皮肤</span></h3><p><span data-en="Cleanse gently and moisturize. Apply enough broad-spectrum SPF 30+ about 15 minutes before going out, including ears and neck. Reapply outdoors and use a hat or shade.">温和清洁、保湿，出门前约15分钟涂足量广谱 SPF30+ 防晒，别漏掉耳、颈。户外补涂并使用帽子或遮阴。</span></p><a href="https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen"><span data-en="How to apply sunscreen ↗">如何正确防晒 ↗</span></a></div><div class="tile"><small><span data-en="Daytime · Start with 10 minutes">白天 · 从10分钟起</span></small><h3><span data-en="Get moving">起来走动</span></h3><p><span data-en="Pick something sustainable, such as a walk after eating. Break up long periods of sitting. Build up gradually and pause if uncomfortable.">选择能坚持的活动，例如饭后走一走。久坐期间适时起身。循序渐进，不适则暂停。</span></p><a href="https://www.who.int/europe/news-room/fact-sheets/item/physical-activity"><span data-en="Activity evidence ↗">运动证据 ↗</span></a></div><div class="tile"><small><span data-en="Bedtime · About 3 minutes">睡前 · 约3分钟</span></small><h3><span data-en="Moisturize and make time for sleep">保湿、留足睡眠</span></h3><p><span data-en="Moisturize after gentle cleansing. Keep a regular bedtime. Most adults aim for 7–9 hours. On busy days, start by going to bed 15–30 minutes earlier.">温和洁面后保湿；安排固定的休息时间。多数成年人争取7–9小时，忙碌时先比昨天提前15–30分钟休息。</span></p><a href="https://www.cdc.gov/sleep/about/"><span data-en="Sleep guidance ↗">睡眠建议 ↗</span></a></div></div><p class="muted" style="margin-top:14px"><span data-en="On busy days, prioritize sun protection, moisturizer and sleep. Avoid forcing an exercise session just to check a box.">极忙的一天：优先防晒、保湿与睡眠，不为了打卡强行训练。</span></p><a class="btn" href="#tracker"><span data-en="Log your day">完成后记录行动</span></a></section><section class="panel" id="plan" tabindex="-1"><div class="plan-head"><h2><span data-en="Your 90-day plan">你的90天计划</span></h2><small><span data-en="Stored locally · Adjustable">本地保存 · 可随时调整</span></small></div><div class="quiet"><h3 id="planDay"><span data-en="Plan not started">还没有开始90天计划</span></h3><progress id="planProgress" class="plan-progress" max="90" value="0" aria-label="90天计划已过日历天" data-label="Days elapsed in the plan"></progress><p id="planHint"><span data-en="Choose a start date.">请选择起始日期。</span></p><p class="note"><span data-en="The calendar tracks elapsed time only. It does not measure age, consistency or treatment results.">这是日历进度，不是年轻程度、坚持率或治疗效果。</span></p></div><div class="grid"><label><span data-en="Start date">开始日期</span><input id="startDate" type="date"></label><div class="actions"><button id="setStart"><span data-en="Save start date">保存计划起点</span></button></div></div><p id="planStatus" role="status" class="note"><span data-en="Changing the date keeps past records.">调整日期不会删除历史记录。</span></p><h3><span data-en="Four optional checkpoints">四次观察节点</span></h3><ul class="small-list" id="checkpoints"></ul><p class="note"><span data-en="On days 1, 28, 56 and 90 you can take neutral and smiling photos in the same light, at the same distance and angle. Keep them privately and tick the observation box without uploading anything.">第1、28、56、90天可自愿使用同光线、距离、角度拍摄自然表情与微笑照片，照片自行保存。观察后在当日日志标记，无需上传。</span></p></section><section class="panel"><h2><span data-en="Last seven days">最近7天 · 自我观察</span></h2><div class="plan-grid"><div class="tile"><small><span data-en="Average sleep">平均睡眠</span></small><div class="num" id="avgSleep">—</div></div><div class="tile"><small><span data-en="Average steps">平均步数</span></small><div class="num" id="avgSteps">—</div></div><div class="tile"><small><span data-en="Total exercise">运动累计</span></small><div class="num" id="sumExercise">—</div></div><div class="tile"><small><span data-en="Strength days">力量训练日</span></small><div class="num" id="strengthDays">—</div></div></div><p class="note"><span data-en="Restore only adds missing dates. Export before changing devices.">恢复备份只添加尚未记录的日期，不覆盖现有日期。建议换设备前先导出。</span></p><p id="coverage" class="muted" style="margin-top:10px"><span data-en="No entries. Missing values are excluded.">尚无记录。缺失值不按0计算。</span></p><div class="quiet" id="review"><h3><span data-en="Two-week comparison">前后两周对照</span></h3><p><span data-en="Mean sleep">睡眠均值：</span><span id="sleepCompare">—</span></p><p><span data-en="Mean steps">步数均值：</span><span id="stepCompare">—</span></p><p class="note"><span data-en="Compares two consecutive seven-day periods ending yesterday. Each requires four valid days. This does not establish causation.">对比昨天为止的两个连续7日区间，各至少4天有效记录才显示；不代表干预的因果效果。</span></p></div><div class="scroll-table" tabindex="0" aria-label="最近7天记录表" data-label="Last seven days"><table><thead><tr><th><span data-en="Date">日期</span></th><th><span data-en="Sleep">睡眠</span></th><th><span data-en="Steps">步数</span></th><th><span data-en="Exercise">运动</span></th><th><span data-en="Strength">力量</span></th><th><span data-en="Habits">习惯</span></th></tr></thead><tbody id="history"></tbody></table></div></section><section class="panel" id="concerns"><h2><span data-en="What would you like to explore?">你想改善什么？</span></h2><details open><summary><span data-en="Lines when I smile">笑起来眼角有纹</span></summary><p><span data-en="Lines visible only with expression may be dynamic. Keep smiling naturally. Sunscreen and moisturizer help reduce preventable damage. Ask a dermatologist about temporary options if needed. Never self-inject.">如果只在表情时明显，可能主要是动态纹。正常微笑不必改变。防晒保湿用于减少可预防损伤；若仍困扰，正规皮肤科可评估暂时性改善的医疗选项。不要自行注射。</span></p></details><details><summary><span data-en="Fine lines at rest, roughness or uneven color">不笑也有细纹、粗糙或肤色不均</span></summary><p><span data-en="Give basic care a few weeks. For persistent concerns, ask a dermatologist about retinoids. Avoid combining multiple active ingredients. Evidence for prescription tretinoin differs from over-the-counter retinol.">先坚持基础护肤数周。如果仍有问题，咨询皮肤科判断是否适合维A类等治疗。不要同时上多种活性成分；处方维A酸与普通视黄醇证据不能混用。</span></p></details><details><summary><span data-en="Dryness, tightness or stinging after washing">皮肤干、洗脸后紧绷或刺痛</span></summary><p><span data-en="Reduce irritants and try a suitable fragrance-free moisturizer. Avoid adding irritating products. Seek medical advice if symptoms persist, worsen or include a marked rash.">先减少刺激，选择无香精、适合肤质的保湿产品；暂不增加刺激性成分。症状持续、加重或伴明显皮疹时就医。</span></p></details><details><summary><span data-en="Fatigue or lower stamina">疲惫、状态差或体能下降</span></summary><p><span data-en="Start with sufficient sleep, gradual activity and food. Persistent fatigue, unexplained weight loss or rapid changes need medical evaluation.">首先保证足够睡眠、渐进运动和饮食。持续疲惫、无意体重下降或快速异常变化，不要归咎于年龄，应就医排查。</span></p></details><p class="muted"><span data-en="These topics help you navigate. No diagnosis is made from selfies, symptoms or selections.">分流帮助阅读，不根据自拍、症状或选项诊断疾病。</span></p></section><section class="panel" id="guide" tabindex="-1"><h2><span data-en="90-day handbook">90天执行手册</span></h2><div class="timeline"><div class="stage"><small><span data-en="Days 01–14">第 01–14 天</span></small><h3><span data-en="Foundations">基础修护</span></h3><p><span data-en="In the morning, cleanse gently, moisturize and apply broad-spectrum SPF 30+. In the evening, cleanse gently and moisturize. Reapply outdoors as labeled, typically every two hours and after swimming or sweating. Aim for 7–9 hours of sleep and build up walking gradually.">晨间：温和清洁、保湿、广谱 SPF30+ 防晒。晚间：温和洁面、保湿。户外按说明及时补涂，通常每两小时及出汗游泳后。每天争取7–9小时睡眠，逐步增加步行。</span></p></div><div class="stage"><small><span data-en="Days 15–42">第 15–42 天</span></small><h3><span data-en="Build gradually">渐进增加</span></h3><p><span data-en="Only if you tolerate basic care well, ask a dermatologist about low-strength retinol. If suitable, start with one or two evenings per week, avoiding eyelids and damaged skin. Stop if noticeably irritated. Increase aerobic and strength work gradually.">仅当基础护肤耐受良好，可咨询皮肤科是否适合低强度视黄醇；若适合，从每周1–2晚开始，避开眼睑和破损皮肤，明显刺激即停。逐步增加有氧活动和力量训练。</span></p></div><div class="stage"><small><span data-en="Days 43–90">第 43–90 天</span></small><h3><span data-en="Consolidate and review">巩固与验证</span></h3><p><span data-en="Adjust to your ability. The reference is 150–300 minutes of moderate or equivalent weekly activity and at least two strength days. Vary your diet with about 400 g or more of fruit and vegetables daily. Avoid smoking and limit alcohol. Take private, consistent photos every four weeks if you choose.">每周150–300分钟中等强度有氧或等效运动、至少2日力量训练（按能力调整）；多样饮食、蔬果约400克/日以上、不吸烟、少饮酒。每四周自行同条件拍照，不上传。</span></p></div></div><p class="warning"><span data-en="Avoid retinoids during pregnancy or when trying to conceive. Consult your clinician when breastfeeding or dealing with inflammation or other health conditions. Seek care for persistent or worsening irritation. Stop exercising and seek emergency help for chest pain, fainting or severe breathlessness.">妊娠及备孕期间避免维A类，哺乳期先咨询医生；皮肤炎症、特殊健康状况也需个体评估。皮肤刺激持续或加重时就医；运动出现胸痛、晕厥或严重呼吸困难时立即停止并寻求紧急医疗帮助。</span></p><div class="actions"><button class="secondary" onclick="window.print()"><span data-en="Print or save PDF">打印 / 保存为 PDF</span></button><a href="https://github.com/AIPMAndy/AndyYoung/blob/main/docs/protocol.md"><span data-en="Read the full handbook (Chinese)">阅读完整手册</span></a></div></section><section class="panel" id="shopping"><h2><span data-en="A short shopping list">最小购物清单</span></h2><p><span data-en="Keep products that work for you. The basics are sun protection and moisturizer.">已有合适产品就继续用，不为抗衰多买。先保持两项基础：防晒与保湿。</span></p><div class="grid"><div class="tile"><h3><span data-en="Broad-spectrum sunscreen">广谱防晒</span></h3><p><span data-en="SPF 30+, preferably water resistant outdoors. Apply about 15 minutes before going out. Reapply per label every two hours outdoors and after sweating or swimming. Use a hat, shade and sunglasses.">SPF30+，户外优先耐水。出门前约15分钟使用，户外每两小时及游泳、出汗后按标签补涂；帽子、遮阴和太阳镜一起用。</span></p></div><div class="tile"><h3><span data-en="Basic moisturizer">基础保湿</span></h3><p><span data-en="Pick a fragrance-free lotion or cream your skin tolerates. Use it after cleansing. Expensive ingredients are optional.">按肤质选择无香精、耐受的保湿乳或霜。清洁后使用；不必追求昂贵成分。</span></p></div><div class="tile"><h3><span data-en="Gentle cleanser">温和洁面</span></h3><p><span data-en="Cleanse as needed without scrubbing or exfoliating. Remove sunscreen and dirt at night. Avoid layering several active ingredients.">仅按需使用，避免搓洗、磨砂。晚上清除防晒与污垢。暂不叠加多种活性成分。</span></p></div></div><details><summary><span data-en="When to consider retinol">什么时候才考虑视黄醇？</span></summary><p><span data-en="Try basic care for several weeks first. Ask a dermatologist if concerns remain. Many products take at least six weeks, sometimes three months. Moisturizer can soften dry lines faster without reversing aging. Avoid retinoids during pregnancy or when trying to conceive. Consult a clinician if breastfeeding, on medication or managing a skin condition. Stop irritating nonprescription products and discuss prescriptions with the prescriber.">先用基础护肤数周，仍困扰时可询问皮肤科。多数抗衰护肤品需要至少6周，有时达3个月；保湿较快改善干燥细纹，不等于结构逆龄。妊娠及备孕期间避免维A类；哺乳期、皮肤病或药物治疗者先咨询医生。非处方产品明显刺激时停用；处方产品联系开具者。</span></p><a href="https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/maximize-anti-aging-products"><span data-en="Read the AAD guide">查看 AAD 指南</span></a></details></section><section class="panel" id="weekly"><h2><span data-en="Your week in movement, food and sleep">一周怎么练、怎么吃、怎么睡</span></h2><div class="timeline"><div class="stage"><h3><span data-en="Activity and strength">活动与力量</span></h3><p><span data-en="Begin with 10 manageable minutes daily. For healthy adults, the longer-term reference is 150–300 minutes of moderate or equivalent activity per week plus strength work on at least two days. Beginners can use chair stands, wall push-ups and resistance band rows without training to exhaustion. Consider balance over 65. Seek individual guidance for chronic conditions, limited mobility, pregnancy or postpartum recovery.">从每天10分钟能坚持的活动起步，按耐受逐步增加。健康成人长期参考每周150–300分钟中等强度有氧或等效活动、至少2天力量训练。初学者可用坐站、推墙、弹力带划船等动作，不必练到力竭。65岁以上关注平衡；慢病、活动受限、孕产期按专业建议调整。</span></p></div><div class="stage"><h3><span data-en="Food">饮食</span></h3><p><span data-en="Include suitable protein such as eggs, beans, fish or lean meat with vegetables and whole grains. For adults, about 400 g or more of fruit and vegetables daily. Limit sugary drinks, excess alcohol and salty processed foods. Avoid smoking and extreme diets. Follow medical advice for dietary needs or illness.">餐餐搭配蛋、豆、鱼、瘦肉等适合自己的蛋白来源与蔬菜、全谷物；成人每天约400克以上蔬果。减少含糖饮料、过量饮酒、高盐加工食品；不吸烟。特殊饮食或疾病按医生建议调整，不用极端节食。</span></p></div><div class="stage"><h3><span data-en="Sleep">睡眠</span></h3><p><span data-en="Keep a regular wake time and limit caffeine and stimulation near bedtime. Ages 18–60 typically need at least 7 hours, ages 61–64 about 7–9 and ages 65+ about 7–8. Seek care for persistent insomnia, choking during sleep or daytime sleepiness. Watch data only indicate trends.">固定起床时间，睡前减少咖啡因和刺激。18–60岁通常至少7小时，61–64岁7–9小时，65岁以上7–8小时。持续失眠、打鼾伴窒息或白天嗜睡请就医。手表只作趋势观察。</span></p></div></div></section><section class="read-sample" id="week-check" tabindex="-1" aria-labelledby="week-check-q" itemscope itemtype="https://schema.org/WebPageElement">
+<div class="sample-label"><span data-en="Weekly review · Entry rules">七日回顾 · 记录规则</span></div>
+<h2 id="week-check-q" itemprop="name"><span data-en="Can I compare two weeks with four and three days of step entries?">前七天记了 4 天步数，后七天记了 3 天，能看两周对照吗？</span></h2>
+<p itemprop="text"><span data-en="No. The two seven-day periods end yesterday. Each needs at least four valid days of step entries. Sleep is checked separately using the same threshold.">还不能。对照截至昨天的两个连续七天区间。步数在每段都要至少有 4 天有效记录，睡眠也按同一门槛单独计算。</span></p>
+<dl class="sample-data"><div><dt><span data-en="Earlier week">前七天</span></dt><dd><span data-en="4 days">4 天</span></dd></div><div><dt><span data-en="Later week">后七天</span></dt><dd><span data-en="3 days">3 天</span></dd></div><div><dt><span data-en="Compare">对照</span></dt><dd><span data-en="Not yet">暂不显示</span></dd></div></dl>
+<p class="sample-limit"><span data-en="Check counts only. A blank is not a zero. No journal, photo or backup is needed.">只核对记录天数。空白不当作零，不读取日志、照片或备份。</span></p>
+<div class="sample-links"><a href="guide.html#compare" data-english-href="guide.html#compare-en"><span data-en="Read the comparison rules">查看两周对照规则</span></a>
+<a href="./task.json" type="application/json"><span data-en="For agents · JSON">只读示例 · JSON</span></a>
+<a href="./llms.txt"><span data-en="AI guide">AI 导读</span></a></div>
+<details><summary><span data-en="How can I check this result?">怎样核对这个结果？</span></summary>
+<p><span data-en="Check each count against the threshold independently. The later period has only three valid days.">只比较两个计数和门槛，不合并两周的天数。这个例子的后七天只有 3 天有效。</span></p>
+<p><span data-en="If either period has fewer than four valid days, the comparison is unavailable. Use whole counts from 0 to 7 and leave missing values blank.">某一段少于 4 天，就不显示该项对照。只接受每段 0 到 7 的整数天数，缺失值不要补零。</span></p>
+<div class="sample-links"><a href="docs/safety.md"><span data-en="Privacy notes (Chinese)">隐私与使用边界</span></a></div>
+</details></section>
+<section id="evidence" tabindex="-1" class="panel"><h2><span data-en="Sources and evidence">证据优先，不为营销买单</span></h2><div class="timeline"><div class="stage"><h3><span data-en="Sunscreen and photoaging">防晒｜减少光老化</span></h3><p><span data-en="A randomized study of 903 adults supports daily sunscreen to slow skin aging.">903名成人随机研究支持每日防晒减缓皮肤老化进展。</span><a href="https://pubmed.ncbi.nlm.nih.gov/23732711/"><span data-en="Original study">原始研究</span></a></p></div><div class="stage"><h3><span data-en="Tretinoin and fine lines">维A酸｜改善光老化细纹</span></h3><p><span data-en="A review of eight randomized trials supports prescription topical tretinoin for wrinkles. The adverse-event odds ratio was 3.14 (95% CI 1.82–5.42). These results do not generalize to every skincare product.">8项随机试验系统综述支持外用处方维A酸改善皱纹，同时不良事件发生优势比为3.14（95% CI 1.82–5.42），不能把处方维A酸的结果等同所有护肤品。</span><a href="https://pubmed.ncbi.nlm.nih.gov/41236273/"><span data-en="Systematic review">系统综述</span></a></p></div><div class="stage"><h3><span data-en="Sleep and physical activity">睡眠与运动｜维护长期健康</span></h3><p><a href="https://www.cdc.gov/heart-disease/about/sleep-and-heart-health.html"><span data-en="CDC on sleep">CDC睡眠建议</span></a> · <a href="https://www.who.int/europe/news-room/fact-sheets/item/everyday-actions-for-better-health-who-recommendations"><span data-en="WHO on activity">WHO运动指南</span></a> · <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet"><span data-en="WHO on diet">WHO饮食指南</span></a></p></div></div><p><a href="https://github.com/AIPMAndy/AndyYoung/blob/main/docs/evidence.md"><span data-en="Evidence log (Chinese)">完整证据台账</span></a> · <a href="https://github.com/AIPMAndy/AndyYoung/blob/main/docs/safety.md"><span data-en="Safety and privacy (Chinese)">安全与隐私</span></a></p></section><section class="panel"><h2><span data-en="Safety limits">安全边界</span></h2><p><span data-en="No diagnosis, treatment or promise to reverse aging. Do not infer biological age from photos, self-inject or self-prescribe. Avoid unproven longevity plans. Records are unencrypted. Keep exports private. If saving fails, try serving the page over local HTTP.">本项目不是诊断、治疗或逆龄承诺。不要用照片推算生物年龄，不要自行注射或使用处方药，不建议购买未经证实的长寿方案。日志不加密，导出文件应私下保管。若无法保存，请使用本地 HTTP 服务。</span></p></section></main><footer><span data-en="AndyYoung v0.3.0 · Evidence reviewed 2026-11-28 · General contact only. No medical consultations.">AndyYoung v0.3.0 · 证据更新 2026-11-28 · 微信仅供普通联系，不提供医疗咨询。</span>
 <div class="by"><strong>Andy</strong>
 <span><span data-en="WeChat">微信</span> <b class="weid">AIPMAndy</b></span>
 <button type="button" data-copy-wechat="AIPMAndy"><span data-en="Copy ID">复制微信号</span></button>
 <a href="https://x.com/AIPMAndy" rel="me">X @AIPMAndy ↗</a>
 <a href="https://metaver.vip/"><span data-en="Personal site">个人官网</span> ↗</a>
 <a href="https://www.a6no1.cn/"><span data-en="Company site">公司官网</span> ↗</a>
-<a href="guide.html" target="_blank" rel="noopener"><span data-en="Journal and backup guide ↗">记录与备份指南 ↗</span></a>
+<a href="guide.html" data-english-href="guide.html#en" target="_blank" rel="noopener"><span data-en="Journal and backup guide ↗">记录与备份指南 ↗</span></a>
 <a href="https://github.com/AIPMAndy/AndyYoung">GitHub ↗</a>
 <button class="share" data-share type="button"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" aria-hidden="true"><path d="M12 16V2m-6 6 6-6 6 6M5 11H3v10h18V11h-2"/></svg><span data-en="Share">分享</span></button></div></footer><div id="notice" role="status" aria-live="polite"></div><dialog id="manual" aria-labelledby="manualTitle"><label><span id="manualTitle"></span><input readonly id="toCopy"></label><form method="dialog"><button id="dismiss">关闭</button></form></dialog><script type="application/javascript">
 const languageKey="AndyYoung:lang";
@@ -155,6 +257,10 @@ const titles=[document.title,"AndyYoung \u00b7 90-day habit journal"],descriptio
 const langButton=document.getElementById('language');
 function translate(){
  document.documentElement.lang=L('zh-CN','en');
+ document.querySelectorAll('a[data-english-href]').forEach(link=>{
+  link.dataset.chineseHref ??= link.getAttribute('href');
+  link.setAttribute('href',L(link.dataset.chineseHref,link.dataset.englishHref));
+ });
  langButton.textContent=L('EN','中文');langButton.lang=L('en','zh-CN');
  langButton.setAttribute('aria-label',L('EN · Switch to English','切换到中文'));
  document.title=titles[+en];
@@ -273,6 +379,7 @@ const AndyYoungCore=(function coreFactory(){
   const t=now(),w=C.week(data,t),complete=C.week(data,C.shift(t,-1)),prev=C.week(data,C.shift(t,-8));
   const fm=(v,d=0)=>v===null?"—":v.toLocaleString("zh-CN",{maximumFractionDigits:d,minimumFractionDigits:d});
   $("avgSleep").textContent=w.sleep.n?fm(w.sleep.avg,1)+" h":"—";$("avgSteps").textContent=w.steps.n?fm(w.steps.avg)+L(" 步"," steps"):"—";$("sumExercise").textContent=w.exercise.n?fm(w.exercise.sum)+" min":"—";$("strengthDays").textContent=w.strength.n?w.strength.days+L(" 天"," days"):"—";
+  $("coverage").dataset.week=!storageOK?"":Array.from({length:7},(_,i)=>{const d=C.shift(t,i-6);return d.slice(-2)+(data[d]?"+":"-")}).join(",");
   $("coverage").textContent=L(`近7个日历日（含今天）：日志 ${w.coverage}/7，睡眠 ${w.sleep.n}/7，步数 ${w.steps.n}/7，运动 ${w.exercise.n}/7，力量 ${w.strength.n}/7。缺失不算零；今日未结束，不能将部分记录当作完整周。`,`Last 7 days including today · Entries ${w.coverage}/7, sleep ${w.sleep.n}/7, steps ${w.steps.n}/7, activity ${w.exercise.n}/7, strength ${w.strength.n}/7. Missing values are excluded and today is incomplete.`);
   const trend=(a,b,unit)=>a.n>=4&&b.n>=4?L(`${fm(a.avg,1)} ${unit}（前7日 ${fm(b.avg,1)}）`,`${fm(a.avg,1)} ${unit} (previous 7 days ${fm(b.avg,1)})`):L("两段均至少4天有效记录后显示","At least four entries per week required");
   $("sleepCompare").textContent=trend(complete.sleep,prev.sleep,"h");$("stepCompare").textContent=trend(complete.steps,prev.steps,L("步","steps"));
@@ -294,7 +401,7 @@ const AndyYoungCore=(function coreFactory(){
    :e instanceof SyntaxError?storageWarning():L("未完成：","Failed \u00b7 ")+e.message+L("。未确认保存，请保留草稿。",". Save not confirmed. Keep your draft.");status(msg);if(onError)onError(msg)}finally{busy=false;for(const id of ids)$(id).disabled=false;
   if(D.activeElement===D.body&&ids.includes(trigger?.id))trigger.focus({preventScroll:true});
  }}
- async function save(){let r,d=selected,b=base;try{if(!C.validDate(d)||d>now())throw Error(L("请选择今天或之前的日期","Choose today or earlier"));r=draft()}catch(e){status(e.message);return}await run(()=>{const latest=readRecords(),next=C.saveRecord(latest,d,r,b);W.localStorage.setItem(key,JSON.stringify(next));data=next;storageOK=true;load(d);render();status(L("已保存 ","Saved ")+d+L("。","."))})}
+ async function save(){let r,d=selected,b=base;try{if(!C.validDate(d)||d>now())throw Error(L("请选择今天或之前的日期","Choose today or earlier"));r=draft()}catch(e){status(e.message);return}await run(()=>{const latest=readRecords(),next=C.saveRecord(latest,d,r,b);W.localStorage.setItem(key,JSON.stringify(next));data=next;storageOK=true;load(d);render();status(L("已保存 ","Saved ")+d+L("。","."));W.dispatchEvent(new CustomEvent("journal:saved"))})}
  function exportSaved(type){try{const latest=readRecords(),start=readPlan();if(dirty&&!W.confirm(L("有未保存修改。本次只导出已保存记录，继续吗？","Only saved entries will be exported. Continue?")))return;download(type==="csv"?"records.csv":"backup.json",type==="csv"?C.csv(latest):JSON.stringify({schemaVersion:1,records:latest,planStart:start},null,2),type==="csv"?"text/csv;charset=utf-8":"application/json")}catch(e){status(L("正式日志读取失败；请使用原始备份或草稿导出：","Cannot read records. Export a draft or raw backup \u00b7 ")+e.message)}}
  for(const [id,label] of C.tasks){const l=D.createElement("label"),c=D.createElement("input");l.className="check";c.type="checkbox";c.id="c-"+id;c.addEventListener("change",changed);const text=D.createElement("span");text.textContent=label;l.append(c,text);$("checks").append(l)}
  for(const id of ["sleep","steps","exercise","strength","skin","photo"])$(id).addEventListener("input",changed);
@@ -327,4 +434,264 @@ const AndyYoungCore=(function coreFactory(){
  $("day").addEventListener("focus",()=>{$("day").max=now()});$("startDate").addEventListener("focus",()=>{$("startDate").max=now()});W.addEventListener("focus",refreshDay);D.addEventListener("visibilitychange",()=>{if(!D.hidden)refreshDay()});
  $("day").max=now();$("startDate").max=now();loadSaved();load(selected);render();
 })(AndyYoungCore,window,document);
-</script></body></html>
+</script><script>
+/* A result may link only to this project's public route and presets.
+   No tracker, storage, form submission or access to the user's clipboard. */
+(() => {
+  'use strict';
+  const project = 'AndyYoung';
+  const find = selector => document.querySelector(selector);
+  const all = selector => Array.from(document.querySelectorAll(selector));
+  const L = (zh, en) => document.documentElement.lang.startsWith('zh') ? zh : en;
+  const query = new URLSearchParams(location.search);
+  const origin = query.get('via');
+  let shared = false;
+  let activated = false;
+  function record(stage) {
+    const source = shared ? 'shared' : document.referrer && !document.referrer.startsWith(location.origin + '/') ? 'external' : 'direct';
+    window.dispatchEvent(new CustomEvent('freekit:stage', {detail:{project, source, stage}}));
+  }
+  function activate() {
+    if (activated) return;
+    activated = true;
+    record('activated');
+  }
+  function node(tag, cls, label) {
+    const el = document.createElement(tag);
+    el.className = cls;
+    if (label) el.textContent = label;
+    return el;
+  }
+  function action(label, run, cls = 'kit-action') {
+    const btn = node('button', cls, label);
+    btn.type = 'button';
+    btn.addEventListener('click', run);
+    return btn;
+  }
+  function link(via, hash = '', run = '') {
+    const url = new URL(find('link[rel=canonical]').href);
+    url.search = '';
+    url.hash = hash;
+    url.searchParams.set('via', via);
+    if (run) url.searchParams.set('run', run);
+    return url.href;
+  }
+  function landing(parent, valid, message) {
+    if (!origin) return;
+    shared = valid;
+    const tip = node('p', 'kit-landing', valid ? message :
+      L('这条分享链接不完整。可以从本页重新开始。','This link is incomplete. Start again on this page.'));
+    parent.prepend(tip);
+    const translate = () => {
+      tip.textContent = valid ? received() :
+        L('这条分享链接不完整。可以从本页重新开始。','This link is incomplete. Start again on this page.');
+    };
+    languageChanges.push(translate);
+  }
+  const languageChanges = [];
+  const service = {
+  "name": [
+    "个人 AI + IP 陪跑",
+    "AI for creators"
+  ],
+  "scope": [
+    "面向习惯记录类内容创作者，讨论如何做出可复用的内容计划。仅谈内容工作流。",
+    "For creators building a repeatable editorial plan for habit journals. Content workflows only."
+  ],
+  "context": [
+    "例如，生活博主难以持续选题",
+    "Example: a creator running out of ideas"
+  ],
+  "outcome": [
+    "例如，一份可复用的栏目计划",
+    "Example: a recurring column plan"
+  ]
+};
+  const offer = () => L(...service.name);
+  function modal(title) {
+    const dialog = node('dialog', 'kit-dialog');
+    dialog.setAttribute('aria-labelledby','kit-dialog-heading');
+    const header = node('div','kit-header');
+    const heading = node('h2','',title);
+    heading.id = 'kit-dialog-heading';
+    const close = action(L('关闭','Close'), () => dialog.close(), 'kit-dismiss');
+    header.append(heading, close);
+    const note = node('p','kit-note');
+    note.setAttribute('role','status');
+    const area = node('textarea','kit-preview');
+    area.readOnly = true;
+    area.rows = 4;
+    area.setAttribute('aria-label', L('待复制的内容','Text to copy'));
+    area.addEventListener('focus', () => area.select());
+    dialog.append(header);
+    dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+    document.body.append(dialog);
+    async function copy(value, stage, fallback = area) {
+      note.textContent = '';
+      try {
+        await navigator.clipboard.writeText(value);
+        note.textContent = stage === 'id_copied' ? L('微信号已复制。','WeChat ID copied.')
+          : stage === 'brief_copied' ? L('简报已复制。请自行粘贴发送，本站没有代发。','Brief copied. Paste and send it yourself. Nothing was sent here.')
+          : L('已复制。可以粘贴给朋友。','Copied. Paste it in a message to a friend.');
+        record(stage);
+      } catch {
+        fallback.focus();
+        fallback.select();
+        note.textContent = L('无法自动复制，请长按选中文字或用快捷键复制。','Copy blocked. Long-press the selection or use your copy shortcut.');
+      }
+    }
+    return {dialog, note, area, copy};
+  }
+  function share(data) {
+    const {dialog, note, area, copy} = modal(data.title);
+    area.value = data.text + '\n' + data.url;
+    area.rows = data.text.length>160 ? 8 : 4;
+    const buttons = node('div','kit-actions');
+    buttons.append(action(L('复制全文','Copy text and link'),()=>copy(area.value,'share_copied')));
+    const linkLabel = node('label','kit-label',L('公开链接','Public link'));
+    const linkField = node('input','kit-url');
+    linkLabel.append(linkField);
+    linkField.readOnly = true;
+    linkField.value = data.url;
+    linkField.setAttribute('aria-label',L('公开链接','Public link'));
+    linkField.addEventListener('focus',()=>linkField.select());
+    buttons.append(action(L('只复制链接','Copy link only'),()=>copy(data.url,'link_copied',linkField)));
+    if (typeof navigator.share === 'function') {
+      buttons.append(action(L('系统分享','Share…'), async()=>{
+        try {
+          await navigator.share({title:data.title, text:data.text, url:data.url});
+          record('share_sheet_returned');
+          note.textContent = L('已返回。接收状态请在所选应用查看。','Back here. Check delivery in the app you chose.');
+        } catch (err) {
+          note.textContent = err.name === 'AbortError' ? L('已取消。','Cancelled.') :
+            L('系统分享不可用，可以复制链接。','Sharing unavailable. Copy the link instead.');
+        }
+      }));
+    }
+    dialog.append(node('p','kit-policy',data.guard), area, linkLabel, buttons, note);
+    dialog.showModal();
+    record('share_preview');
+  }
+  function consult() {
+    const {dialog, note, area, copy} = modal(offer());
+    const idLine = node('div','kit-actions');
+    const id = node('input','kit-id');
+    id.value = 'AIPMAndy';
+    id.readOnly = true;
+    id.setAttribute('aria-label',L('Andy 的微信号','Andy’s WeChat ID'));
+    const idCopy = action(L('复制微信号','Copy WeChat ID'),()=>copy(id.value,'id_copied',id));
+    idLine.append(id,idCopy);
+    const field = (text, prompt, max) => {
+      const input = node('input','kit-field');
+      input.type = 'text';
+      input.maxLength = max;
+      input.autocomplete = 'off';
+      input.placeholder = prompt;
+      input.required = true;
+      input.setAttribute('aria-describedby','kit-field-error');
+      const label = node('label','kit-label',text);
+      label.append(input);
+      dialog.append(label);
+      return input;
+    };
+    const official = node('a','kit-official',L('在官网了解服务 ↗','Services on Andy’s site ↗'));
+    official.href = 'https://metaver.vip/services';
+    official.target = '_blank';
+    official.rel = 'noopener noreferrer';
+    dialog.append(node('p','kit-policy',L(...service.scope)),official,
+      node('p','kit-privacy',L('服务范围、价格和交付时间需另行确认。先复制微信号，再准备简报。','Scope, price and timing require confirmation. Copy the WeChat ID first, then prepare your brief.')),idLine,
+      node('p','kit-privacy',L('仅在本页整理。请勿填写姓名、账号、健康或财务数据。','Draft stays on this page. Omit personal details, account, health and financial data.')));
+    const context = field(L('谁遇到了什么问题？','Who needs help and with what?'),L(...service.context),100);
+    const outcome = field(L('希望交付什么？','What should be delivered?'),L(...service.outcome),120);
+    const error = node('p','kit-error');
+    error.id = 'kit-field-error';
+    error.setAttribute('role','alert');
+    area.hidden = true;
+    const prepare = action(L('预览咨询简报','Preview brief'),()=>{
+      const invalid = [context,outcome].find(input=>Array.from(input.value.trim()).length<3);
+      if (invalid) {
+        error.textContent = L('请具体描述这一项，至少 3 个字符。','Describe this item in at least 3 characters.');
+        invalid.setAttribute('aria-invalid','true');
+        invalid.focus();
+        return;
+      }
+      area.value = [project+' · '+offer(), L('场景','Context')+' — '+context.value.trim(),
+        L('交付目标','Deliverable')+' — '+outcome.value.trim(),
+        L('请确认是否适合、费用和交付时间。','Please confirm fit, fees and delivery time.'),
+        shared ? L('来自公开分享','Via shared example') : L('来自开源站','Via project site')].join('\n');
+      area.hidden = send.hidden = false;
+      area.focus();
+      record('brief_preview');
+    });
+    const send = action(L('复制简报，自行发送','Copy brief to send yourself'),()=>copy(area.value,'brief_copied'));
+    send.hidden = true;
+    for (const input of [context,outcome]) input.addEventListener('input',()=>{
+      input.removeAttribute('aria-invalid');
+      area.hidden = send.hidden = true;
+      error.textContent = note.textContent = area.value = '';
+    });
+    dialog.append(error, prepare, area, send, note);
+    dialog.showModal();
+    record('consult_opened');
+  }
+  function result(parent, cls, content, shareLabel, getData, id = 'kit-result') {
+    const box = node('div','kit-result '+cls);
+    box.id = id;
+    const actions = node('div','kit-actions');
+    const sharing = action(shareLabel(),()=>share(getData()),'kit-share');
+    const inquiry = action('',consult,'kit-consult');
+    const translate = () => {
+      sharing.textContent = shareLabel();
+      inquiry.textContent = L('咨询 · ','Ask about ')+offer();
+    };
+    translate();
+    languageChanges.push(translate);
+    actions.append(sharing,inquiry);
+    box.append(content, actions);
+    parent.append(box);
+    return box;
+  }
+  /* Project-specific task and public result */
+  const received = () => L('好友分享了日志模板。请勾选自己的记录，再点保存。','A friend shared the template. Check your own habits, then save.');
+  landing(find('#tracker'),origin==='journal',received());
+  const strip = node('div','kit-dates');
+  const label = node('div','kit-days-label');
+  const content = node('div','kit-week');
+  content.append(label,strip);
+  const panel = result(find('#tracker'),'kit-journal',content,
+    ()=>L('分享空白模板','Share blank template'),()=>({
+      title:L('分享习惯日志模板','Share the habit journal'),
+      text:L('AndyYoung · 每天记下六项习惯，七天一览。日志只留在自己的设备。','AndyYoung · Six habits, one weekly view. Each person keeps a private journal on their device.'),
+      url:link('journal','tracker'),guard:L('只分享公共模板。没有日期、习惯选择或个人数据。','Only the public template is shared. No dates, habits or personal records.')
+    }));
+  find('#save').closest('.actions').after(panel);
+  const update = () => {
+    const days = find('#coverage').dataset.week || '';
+    if (!days) {
+      strip.replaceChildren();
+      label.textContent = L('无法读取已保存记录','Saved entries unavailable');
+      return;
+    }
+    strip.replaceChildren();
+    const items = days.split(',');
+    const count = items.filter(t=>t.endsWith('+')).length;
+    label.textContent = L('近七天有记录 · '+count+' 天','Last 7 days · '+count+' logged');
+    items.forEach(item=>{
+      const saved = item.endsWith('+');
+      const text = item.slice(0,-1);
+      const cell = node('span',saved?'kit-logged':'kit-blank',text);
+      cell.append(node('small','',saved?'✓':'–'));
+      cell.setAttribute('role','img');
+      cell.setAttribute('aria-label',text+' '+(saved?L('有记录','logged'):L('无记录','no entry')));
+      strip.append(cell);
+    });
+  };
+  new MutationObserver(update).observe(find('#coverage'),{attributes:true,attributeFilter:['data-week']});
+  window.addEventListener('journal:saved',activate);
+  languageChanges.push(update);
+  update();
+  new MutationObserver(()=>languageChanges.forEach(fn=>fn())).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  record('opened');
+})();
+</script>
+</body></html>

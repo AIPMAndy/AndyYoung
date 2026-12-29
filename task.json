@@ -1,0 +1,106 @@
+{
+  "product": "AndyYoung",
+  "format": "static worked example",
+  "locale": [
+    "zh-CN",
+    "en"
+  ],
+  "homepage": "https://aipmandy.github.io/AndyYoung/",
+  "example_url": "https://aipmandy.github.io/AndyYoung/#week-check",
+  "title": {
+    "zh-CN": "七日回顾 · 记录规则",
+    "en": "Weekly review · Entry rules"
+  },
+  "question": {
+    "zh-CN": "前七天记了 4 天步数，后七天记了 3 天，能看两周对照吗？",
+    "en": "Can I compare two weeks with four and three days of step entries?"
+  },
+  "answer": {
+    "zh-CN": "还不能。对照截至昨天的两个连续七天区间。步数在每段都要至少有 4 天有效记录，睡眠也按同一门槛单独计算。",
+    "en": "No. The two seven-day periods end yesterday. Each needs at least four valid days of step entries. Sleep is checked separately using the same threshold."
+  },
+  "read_only": true,
+  "login_required": false,
+  "instructions": {
+    "zh-CN": "只读公开样例。直接读取本文件与依据，按给定输入复核预期结果。无需请求用户数据，也没有提交接口。",
+    "en": "Read this file and its public sources. Check the supplied inputs against the expected result. No personal data or submission endpoint is needed."
+  },
+  "inputs": {
+    "metric": "steps",
+    "previous_week_valid_days": 4,
+    "last_week_valid_days": 3,
+    "include_today": false
+  },
+  "expected": {
+    "min_valid_days_per_period": 4,
+    "comparison_available": false
+  },
+  "method": {
+    "zh-CN": "只比较两个计数和门槛，不合并两周的天数。这个例子的后七天只有 3 天有效。",
+    "en": "Check each count against the threshold independently. The later period has only three valid days."
+  },
+  "limits": {
+    "zh-CN": "只核对记录天数。空白不当作零，不读取日志、照片或备份。",
+    "en": "Check counts only. A blank is not a zero. No journal, photo or backup is needed."
+  },
+  "on_error": {
+    "zh-CN": "某一段少于 4 天，就不显示该项对照。只接受每段 0 到 7 的整数天数，缺失值不要补零。",
+    "en": "If either period has fewer than four valid days, the comparison is unavailable. Use whole counts from 0 to 7 and leave missing values blank."
+  },
+  "sources": [
+    {
+      "title": {
+        "zh-CN": "记录与备份指南",
+        "en": "Journal guide"
+      },
+      "url": "https://aipmandy.github.io/AndyYoung/guide.html#compare"
+    },
+    {
+      "title": {
+        "zh-CN": "隐私与使用边界",
+        "en": "Privacy notes (Chinese)"
+      },
+      "url": "https://aipmandy.github.io/AndyYoung/docs/safety.md"
+    }
+  ],
+  "next": {
+    "label": {
+      "zh-CN": "查看两周对照规则",
+      "en": "Read the comparison rules"
+    },
+    "url": "https://aipmandy.github.io/AndyYoung/guide.html#compare",
+    "url_en": "https://aipmandy.github.io/AndyYoung/guide.html#compare-en"
+  },
+  "display": [
+    {
+      "label": {
+        "zh-CN": "前七天",
+        "en": "Earlier week"
+      },
+      "value": {
+        "zh-CN": "4 天",
+        "en": "4 days"
+      }
+    },
+    {
+      "label": {
+        "zh-CN": "后七天",
+        "en": "Later week"
+      },
+      "value": {
+        "zh-CN": "3 天",
+        "en": "3 days"
+      }
+    },
+    {
+      "label": {
+        "zh-CN": "对照",
+        "en": "Compare"
+      },
+      "value": {
+        "zh-CN": "暂不显示",
+        "en": "Not yet"
+      }
+    }
+  ]
+}

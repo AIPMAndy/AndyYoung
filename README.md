@@ -50,3 +50,9 @@
 ---
 
 微信：`AIPMAndy` · 公司官网：[www.a6no1.cn](https://www.a6no1.cn/) · 个人官网：[metaver.vip](https://metaver.vip/)
+
+## 只读示例 · For agents
+
+[前七天记了 4 天步数，后七天记了 3 天，能看两周对照吗？](index.html#week-check) 还不能。对照截至昨天的两个连续七天区间。步数在每段都要至少有 4 天有效记录，睡眠也按同一门槛单独计算。
+
+[输入、结果和限制 · JSON](task.json) · [AI 导读](llms.txt) · 示例无需登录，不请求私人数据。
